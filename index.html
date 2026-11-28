@@ -339,6 +339,23 @@
   .swipe-hint{display:none}
   .f-tel{white-space:nowrap;color:var(--gold-light)}
 
+  /* ---------- Respaldo para celulares viejos (sin aspect-ratio / inset) ---------- */
+  @supports not (aspect-ratio:1/1){
+    .portrait::before,.compare::before,.look::before{content:"";display:block}
+    .portrait::before{padding-top:125%}
+    .compare::before{padding-top:88.89%}
+    .compare.wide::before{padding-top:44.44%}
+    .look::before{padding-top:133.33%}
+    .look img{position:absolute;top:0;left:0}
+    .cert img{height:68px}
+    @media (max-width:960px){ .look:first-child::before{padding-top:75%} }
+    @media (max-width:560px){ .compare.wide::before{padding-top:50%} .look:first-child::before{padding-top:133.33%} }
+  }
+  @supports not (inset:0){
+    .nav::before,.hero-rings,.portrait .frame,.card::before,.compare img,.compare input,.portrait .photo,.lightbox,.nav-links,body::before{top:0;right:0;bottom:0;left:0}
+  }
+  .compare .c-after{-webkit-clip-path:inset(0 0 0 var(--pos))}
+
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:960px){
     .js .reveal.left,.js .reveal.right{transform:translateY(30px)}
